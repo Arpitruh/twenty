@@ -52,4 +52,35 @@ describe('shouldPreventDragActivation', () => {
       }),
     ).toBe(false);
   });
+
+  it('should prevent activation when the target is a button outside any drag handle', () => {
+    const sourceElement = document.createElement('div');
+    const button = document.createElement('button');
+    const label = document.createElement('span');
+    button.appendChild(label);
+    sourceElement.appendChild(button);
+
+    expect(
+      shouldPreventDragActivation(createPointerEvent(label), {
+        element: sourceElement,
+      }),
+    ).toBe(true);
+  });
+
+  it('should not prevent activation when the target is a button inside the drag handle', () => {
+    const sourceElement = document.createElement('div');
+    const handle = document.createElement('div');
+    const button = document.createElement('button');
+    const label = document.createElement('span');
+    button.appendChild(label);
+    handle.appendChild(button);
+    sourceElement.appendChild(handle);
+
+    expect(
+      shouldPreventDragActivation(createPointerEvent(label), {
+        element: sourceElement,
+        handle,
+      }),
+    ).toBe(false);
+  });
 });
